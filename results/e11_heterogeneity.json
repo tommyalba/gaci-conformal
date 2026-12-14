@@ -1,0 +1,161 @@
+{
+  "experiment": "E11_heterogeneity_gap",
+  "target": 0.9,
+  "groupings": [
+    {
+      "domain": "lending",
+      "grouping": "grade",
+      "k_groups": 7,
+      "het_cv_width": 0.3423314403727172,
+      "aci_worst_group": 0.22968197879858657,
+      "gaci_worst_group": 0.892226148409894,
+      "worst_group_deficit": 0.6703180212014135,
+      "gaci_gain": 0.6625441696113075,
+      "aci_coverage_sd": 0.2783686123149785,
+      "aci_coverage_range": 0.7422605775462798
+    },
+    {
+      "domain": "lending",
+      "grouping": "purpose",
+      "k_groups": 9,
+      "het_cv_width": 0.12542440198466892,
+      "aci_worst_group": 0.7726432532347505,
+      "gaci_worst_group": 0.8990426457789382,
+      "worst_group_deficit": 0.12735674676524955,
+      "gaci_gain": 0.12639939254418775,
+      "aci_coverage_sd": 0.04064320435273881,
+      "aci_coverage_range": 0.13366049833421423
+    },
+    {
+      "domain": "lending",
+      "grouping": "term",
+      "k_groups": 2,
+      "het_cv_width": 0.03440503731969742,
+      "aci_worst_group": 0.8824503311258278,
+      "gaci_worst_group": 0.900025182573659,
+      "worst_group_deficit": 0.017549668874172197,
+      "gaci_gain": 0.01757485144783122,
+      "aci_coverage_sd": 0.012932057638630645,
+      "aci_coverage_range": 0.02586411527726129
+    },
+    {
+      "domain": "lending",
+      "grouping": "home_ownership",
+      "k_groups": 3,
+      "het_cv_width": 0.029823417509392595,
+      "aci_worst_group": 0.8857519016968988,
+      "gaci_worst_group": 0.8993563487419544,
+      "worst_group_deficit": 0.014248098303101253,
+      "gaci_gain": 0.01360444704505559,
+      "aci_coverage_sd": 0.01031859429340747,
+      "aci_coverage_range": 0.024118487136600697
+    },
+    {
+      "domain": "lending",
+      "grouping": "issue_year",
+      "k_groups": 1,
+      "het_cv_width": 0.0,
+      "aci_worst_group": 0.9000571428571429,
+      "gaci_worst_group": 0.9000571428571429,
+      "worst_group_deficit": -5.714285714286671e-05,
+      "gaci_gain": 0.0,
+      "aci_coverage_sd": 0.0,
+      "aci_coverage_range": 0.0
+    },
+    {
+      "domain": "lending",
+      "grouping": "stream_era",
+      "k_groups": 2,
+      "het_cv_width": 0.05283023696161653,
+      "aci_worst_group": 0.9000571428571429,
+      "gaci_worst_group": 0.9000571428571429,
+      "worst_group_deficit": -5.714285714286671e-05,
+      "gaci_gain": 0.0,
+      "aci_coverage_sd": 0.0,
+      "aci_coverage_range": 0.0
+    },
+    {
+      "domain": "electricity",
+      "grouping": "hour_band",
+      "k_groups": 4,
+      "het_cv_width": 0.10830043146561914,
+      "aci_worst_group": 0.8607198748043818,
+      "gaci_worst_group": 0.8997130933750652,
+      "worst_group_deficit": 0.03928012519561819,
+      "gaci_gain": 0.038993218570683386,
+      "aci_coverage_sd": 0.03868377757154547,
+      "aci_coverage_range": 0.09761345852895154
+    },
+    {
+      "domain": "electricity",
+      "grouping": "day_type",
+      "k_groups": 2,
+      "het_cv_width": 0.0350713276092194,
+      "aci_worst_group": 0.8928738317757009,
+      "gaci_worst_group": 0.900051891794328,
+      "worst_group_deficit": 0.007126168224299123,
+      "gaci_gain": 0.007178060018627086,
+      "aci_coverage_sd": 0.004954009816637073,
+      "aci_coverage_range": 0.009908019633274145
+    },
+    {
+      "domain": "electricity",
+      "grouping": "month",
+      "k_groups": 12,
+      "het_cv_width": 0.04362952940511255,
+      "aci_worst_group": 0.8967863007271875,
+      "gaci_worst_group": 0.8990114881111408,
+      "worst_group_deficit": 0.0032136992728125646,
+      "gaci_gain": 0.0022251873839533864,
+      "aci_coverage_sd": 0.0014946513356752704,
+      "aci_coverage_range": 0.006239492923606149
+    }
+  ],
+  "spearman": {
+    "all_groupings": {
+      "het_vs_worst_deficit": 0.6,
+      "het_vs_gaci_gain": 0.6,
+      "het_vs_coverage_sd": 0.6
+    },
+    "excl_k1_issue_year": {
+      "het_vs_worst_deficit": 0.5476190476190477,
+      "het_vs_gaci_gain": 0.5476190476190477
+    }
+  },
+  "residual_spread_checks": {
+    "lending/grade": {
+      "resid_q90_cv": 0.33566524230210615,
+      "resid_q90_range": 0.060023743933853055
+    },
+    "electricity/hour_band": {
+      "resid_q90_cv": 0.1034569896754202,
+      "resid_q90_range": 0.3929442938790173
+    },
+    "electricity/day_type": {
+      "resid_q90_cv": 0.02784971958104399,
+      "resid_q90_range": 0.0861698583342081
+    },
+    "electricity/month": {
+      "resid_q90_cv": 0.04014228748804932,
+      "resid_q90_range": 0.19355599486250097
+    }
+  },
+  "proxy_validation": {
+    "lending/grade": {
+      "width_cv": 0.3423314403727172,
+      "resid_q90_cv": 0.33566524230210615
+    },
+    "electricity/hour_band": {
+      "width_cv": 0.10830043146561914,
+      "resid_q90_cv": 0.1034569896754202
+    },
+    "electricity/day_type": {
+      "width_cv": 0.0350713276092194,
+      "resid_q90_cv": 0.02784971958104399
+    },
+    "electricity/month": {
+      "width_cv": 0.04362952940511255,
+      "resid_q90_cv": 0.04014228748804932
+    }
+  }
+}

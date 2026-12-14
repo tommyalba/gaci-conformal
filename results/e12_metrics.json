@@ -1,0 +1,47 @@
+{
+  "experiment": "E12_gaci_dtaci",
+  "variant": "per-group ACI with dtaci=True (decaying step size)",
+  "alpha": 0.1,
+  "gamma0": 0.01,
+  "window": 5000,
+  "marginal_coverage": 0.8959857142857143,
+  "mean_width": 0.10577640984631344,
+  "worst_group_coverage": 0.8833922261484098,
+  "per_group": {
+    "A": {
+      "n": 11155,
+      "coverage": 0.8944867772299417,
+      "mean_width": 0.12377295363251536
+    },
+    "B": {
+      "n": 17899,
+      "coverage": 0.8946868540141908,
+      "mean_width": 0.10136035554213178
+    },
+    "C": {
+      "n": 19567,
+      "coverage": 0.895078448408034,
+      "mean_width": 0.08341950541133793
+    },
+    "D": {
+      "n": 12793,
+      "coverage": 0.8953333854451653,
+      "mean_width": 0.09390817516482802
+    },
+    "E": {
+      "n": 6143,
+      "coverage": 0.9076998209343968,
+      "mean_width": 0.14234846476664922
+    },
+    "F": {
+      "n": 1877,
+      "coverage": 0.8966435801811401,
+      "mean_width": 0.20595743413236794
+    },
+    "G": {
+      "n": 566,
+      "coverage": 0.8833922261484098,
+      "mean_width": 0.2027330696596089
+    }
+  }
+}
