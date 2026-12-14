@@ -54,8 +54,8 @@ what does the fix cost?** Our contributions:
 1. **The masking phenomenon, demonstrated.** On Lending Club data
    (2007–2014, 200k loans, ridge forecaster frozen before the stream),
    marginal ACI holds 0.900 coverage overall while grade-G coverage sits
-   at 0.230, stable across ten stream blocks (0.15–0.31), not a
-   single-regime artifact. Split conformal is worse still (0.161 on
+   at 0.230, stable across ten stream blocks (0.15–0.32), not a
+   single-regime artifact. Split conformal is worse still (0.157 on
    grade G). The same pattern replicates on UCI household electricity
    demand under calendar groupings.
 
@@ -63,9 +63,9 @@ what does the fix cost?** Our contributions:
    Running one ACI per group, each with its own conformity-score window,
    restores worst-group coverage to 0.892 (target 0.90) at essentially
    unchanged mean width (0.107 vs marginal ACI's 0.113); the cost is
-   redistributive, grade G's mean width roughly doubles (0.114 → 0.208)
+   redistributive, grade G's mean width roughly doubles (0.113 → 0.208)
    while easy grades narrow. On electricity, hour-band worst-group
-   coverage goes 0.865 → 0.900 at unchanged mean width (3.12 → 3.14).
+   coverage goes 0.861 → 0.900 at unchanged mean width (3.12 → 3.14).
 
 3. **Boundary conditions, characterized honestly.** The gap is large
    only when groups differ in *conditional difficulty* (loan grade,
@@ -117,7 +117,7 @@ electricity experiment sits in their adaptive-coverage category.
 Sabashvili (arXiv:2601.18509) benchmarks the same method families on
 monthly sales data.
 
-**Impossibility results.** Vovk (2012) and Bates et al. (2023) show
+**Impossibility results.** Vovk (2012) and Foygel Barber et al. (2021) show
 distribution-free conditional coverage is impossible in general; this is
 why we claim group-marginal, not `x`-conditional, coverage.
 
@@ -175,7 +175,7 @@ in the same order. Numeric features are standardized using
 training-partition statistics only (imputation medians and feature
 means/stds fit on train, then applied to calibration and stream), so no
 calibration or stream information leaks into preprocessing.
-Grade G has only ~161 calibration rows, below MIN_GROUP = 200, so it
+Grade G has 118 calibration rows, below MIN_GROUP = 200, so it
 cold-starts its own ACI in *every* experiment, E9 (§5.5) validates that
 fallback explicitly rather than hypothetically. Metrics: marginal
 coverage, per-group and worst-group coverage, mean interval width,
@@ -183,7 +183,7 @@ Winkler score, coverage-gap regret, and 10-block worst-group spread.
 
 **Sanity checks (E1–E2).** E1 reproduces the ACI paper's claim on
 synthetic regime shift (SCP collapses to 0.41 coverage, ACI holds 0.90).
-E2 confirms marginal ACI is already calibrated on electricity (SCP 0.900)
+E2 confirms marginal ACI is already calibrated on electricity (ACI 0.900, SCP 0.886)
 , the interesting failures there are group-level, motivating E6.
 
 ## 5. Results
@@ -193,15 +193,15 @@ under-covers marginally (0.865 vs target 0.90) while ACI restores
 marginal coverage at a modest width premium (0.113 vs SCP's 0.103), the
 adaptive baseline is strictly better here. But marginal validity hides subgroup
 failure: ACI's per-grade coverage ranges from 0.972 (grade C) down to
-**0.230 (grade G)** and 0.374 (grade F), the riskiest loans are covered
+**0.230 (grade G)** and 0.373 (grade F), the riskiest loans are covered
 least. Ten-block analysis shows grade-G worst-group coverage stable at
-0.15–0.31 across the stream; this is structural, not transient.
+0.15–0.32 across the stream; this is structural, not transient.
 
 **GACI restores per-group validity (E4–E5).** Per-grade GACI lifts
 worst-group coverage 0.230 → **0.892** and compresses the per-grade
 range to 0.89–0.90, at essentially unchanged mean width (0.107 vs ACI's
 0.113; block-bootstrap 95% CIs overlap). The width cost is
-redistributive: grade G's mean width rises 0.114 → 0.208 (~1.8×) while
+redistributive: grade G's mean width rises 0.113 → 0.208 (~1.8×) while
 easy grades narrow (grade C: 0.113 → 0.085). Across
 six groupings the pattern is selective, exactly as the mechanism
 predicts:
@@ -211,26 +211,26 @@ predicts:
 | grade | 0.230 | 0.892 | large gap, large fix |
 | purpose | 0.773 | 0.899 | moderate gap, fixed |
 | term | 0.882 | 0.900 | small gap, ~free |
-| home_ownership | 0.885 | 0.899 | small gap, ~free |
+| home_ownership | 0.886 | 0.899 | small gap, ~free |
 | issue_year | 0.900 | 0.900 | no gap, no benefit |
 | stream_era | 0.900 | 0.900 | no gap, no benefit |
 
 The pooled-window ablation (shared scores, per-group `α_t`) reaches only
-0.869 worst-group on grade, **per-group score windows matter**, not
+0.868 worst-group on grade, **per-group score windows matter**, not
 just per-group learning rates.
 
 **Second domain (E6).** On electricity demand, marginal coverage is
 already fine; the action is again group-level. Hour-band grouping shows
-the same masking: ACI covers morning (0.865) and evening (0.868) poorly
-while over-covering night (0.956), marginal ACI *redistributes* coverage
+the same masking: ACI covers morning (0.861) and evening (0.870) poorly
+while over-covering night (0.958), marginal ACI *redistributes* coverage
 across day-parts. GACI equalizes all four bands to ≈0.900 at unchanged
 mean width (3.12 → 3.14; per-band widths diverge, evening widest).
-Day-type shows a small gap (0.894 → 0.900). **Month shows
-no gap at all** (0.899 → 0.899): when base calibration is already uniform
+Day-type shows a small gap (0.893 → 0.900). **Month shows
+no gap at all** (0.897 → 0.899): when base calibration is already uniform
 across groups, group-conditioning buys nothing, our honest
 negative result.
 
-**Robustness (E7–E8).** E4 subsample variance: ACI worst-group 0.238 /
+**Robustness (E7–E8).** E4 subsample variance: ACI worst-group 0.233 /
 0.260 at 150k/250k rows (baseline 0.230); GACI 0.889 / 0.896 (baseline
 0.892), the gap is not a subsample artifact. A 27-point grid over
 `(α, γ, window)`, run for *both* GACI and marginal ACI on the same
@@ -238,7 +238,7 @@ subsampled stream, shows coverage tracking `α` almost exactly and
 worst-group coverage varying ≤0.04 at fixed `α` for GACI while marginal
 ACI stays at 0.43–0.47 (α=0.05) / ~0.23–0.26 (α=0.10) across the whole
 grid, the gap is not a hyperparameter artifact of either method. E8 swaps the ridge predictor for LightGBM:
-E4 worst-group goes 0.300 (ACI) → 0.890 (GACI); E6 hour-band 0.862 →
+E4 worst-group goes 0.300 (ACI) → 0.892 (GACI); E6 hour-band 0.861 →
 0.900, **the phenomenon and fix survive a substantially stronger base
 model**.
 
@@ -339,7 +339,7 @@ and takes full responsibility for the content.
 
 - Gibbs & Candès, "Adaptive Conformal Inference Under Distribution Shift" (arXiv:2106.00170), NeurIPS 2021.
 - Vovk, "Conditional validity of inductive conformal predictors" (2012).
-- Bates et al., "Distribution-Free Conditional Predictive Inference" (2023).
+- Foygel Barber, Candès, Ramdas & Tibshirani, "The limits of distribution-free conditional predictive inference" (2021).
 - AFCP, arXiv:2405.15106; C3F, arXiv:2509.25295; Conformal Fairness (ICLR 2025); unknown-subpopulation CP, arXiv:2506.05583; group-weighted CP, arXiv:2401.17452; Wasserstein-CP, arXiv:2501.13430; MAPIE conditional CP.
 - MACI multi-LLM, arXiv:2602.01285; delayed feedback, arXiv:2609.07251; multi-step forecasting, arXiv:2409.14792.
 - Stocker, Małgorzewicz, Fontana & Ben Taieb, "A Gentle Introduction to Conformal Time Series Forecasting" (arXiv:2511.13608).

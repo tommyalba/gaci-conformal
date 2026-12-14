@@ -26,7 +26,7 @@ marginal coverage* converges to `1−α`. I.e., GACI delivers
 
 This is strictly weaker than (and does not imply) **conditional coverage**
 `P(y_t ∈ C_t | x_t) = 1−α`, which remains impossible under arbitrary shift
-(Vovk 2012; Bates et al. 2023 impossibility results for distribution-free
+(Vovk 2012; Foygel Barber et al. 2021 impossibility results for distribution-free
 conditional coverage). We must state this boundary explicitly; reviewers
 will probe it.
 
@@ -40,10 +40,10 @@ Not a theorem, but an **empirical characterization + algorithm**:
 2. **The trade-off frontier**: GACI buys per-group validity by
    reallocating interval width: mean width is essentially unchanged
    (0.107 vs 0.113) while the failing group's width roughly doubles
-   (grade G: 0.114 → 0.208). Quantifying this redistribution is the
+   (grade G: 0.113 → 0.208). Quantifying this redistribution is the
    contribution.
 3. **Design insight**: per-group *score windows* matter, not just per-group
-   α_t (pooled-window ablation: worst-group 0.869 vs 0.892). (E4)
+   α_t (pooled-window ablation: worst-group 0.868 vs 0.892). (E4)
 4. **Boundary conditions** (E5): the gap is large only when groups differ in
    conditional difficulty (grade, purpose) and small/absent for easy splits
    (term, era). GACI is not a universal win; it is a tool for heterogeneous
