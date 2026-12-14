@@ -75,7 +75,8 @@ what does the fix cost?** Our contributions:
 
 4. **Robustness evidence.** The phenomenon and fix replicate across
    stream subsamples (150k/250k rows), a 27-point hyperparameter grid,
-   and a stronger LightGBM base model, plus an unseen-group holdout
+   a stronger LightGBM base model, an alternative data slice, and a
+   per-group DtACI variant, plus an unseen-group holdout
    (E9), addressing the most likely reviewer objections (subsample luck,
    weak predictor, cold-start groups) before submission.
 
@@ -240,7 +241,11 @@ ACI stays at 0.43–0.47 (α=0.05) / ~0.23–0.26 (α=0.10) across the whole
 grid, the gap is not a hyperparameter artifact of either method. E8 swaps the ridge predictor for LightGBM:
 E4 worst-group goes 0.300 (ACI) → 0.892 (GACI); E6 hour-band 0.861 →
 0.900, **the phenomenon and fix survive a substantially stronger base
-model**.
+model**. An alternative 200k-row slice (seeded random thin) reproduces
+the headline numbers almost exactly (ACI 0.235 / GACI 0.894 vs
+0.230 / 0.892), and a per-group DtACI variant reaches only 0.883
+worst-group with marginal coverage 0.896 — the constant-γ choice is not
+leaving accuracy on the table for small groups.
 
 **Unseen groups (E9).** We hold grade G out of *all* calibration data so
 it is genuinely unseen, then compare fallback strategies. Per-group
@@ -278,6 +283,11 @@ concentrates on the groups that need it; mean width is roughly
 unchanged). Credit-risk
 intervals that silently fail on the riskiest segment are precisely the
 failure mode fairness-aware uncertainty quantification exists to catch.
+The boundary is measurable, not just narrative: per-group difficulty
+heterogeneity (coefficient of variation of per-group GACI widths,
+validated against raw residual spread) rank-correlates with the
+marginal-ACI worst-group deficit at Spearman ρ = +0.60 across the nine
+groupings tested (E11) — a diagnostic, not a law.
 
 **When it doesn't.** When groups are already uniformly calibrated, as
 with easy splits or homogeneous domains, GACI adds per-group width
@@ -350,11 +360,11 @@ and takes full responsibility for the content.
 - **A.1 Protocol details**: exact split sizes, Lending Club 110,000
   train / 20,000 calibration / 70,000 stream; electricity 122,883 /
   20,480 / 61,443; feature lists; deterministic single run (see
-  Limitations; E2–E9 use no RNG).
+  Limitations; E2–E13 use no RNG; E13 checks slice sensitivity).
 - **A.2 Full E5 table**: per-group coverage and width for all six
   groupings × three methods.
 - **A.3 Sensitivity grid**: 27-run summary statistics for both GACI
   and marginal ACI.
 - **A.4 Reproduction**: `conda run -n credit-risk_VENV python
-  experiments/e{1..10}_*.py` plus `experiments/ci_analysis.py`;
+  experiments/e{1..13}_*.py` plus `experiments/ci_analysis.py`;
   figures via `experiments/figures.py`.
