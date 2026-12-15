@@ -165,7 +165,8 @@ ACI theorem applied per subsequence, we claim the *phenomenon* and the
 stratified slice, ridge regression (λ=10) on 42 application-time features
 predicting `int_rate`; groups = loan grade (A–G, the platform's own risk
 tiers), purpose, term, home ownership, issue year, stream era.
-(ii) *UCI Household Electric Power*: 204,806 ten-minute measurements
+(ii) *UCI Household Electric Power* (UCI ML Repository id 235):
+204,806 ten-minute measurements
 (2006–2010), ridge on lag + calendar features; groups = hour band
 (night/morning/afternoon/evening), day type (weekday/weekend), month.
 
