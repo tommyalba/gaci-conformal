@@ -23,9 +23,24 @@ python experiments/e9_unseen_groups.py  # unseen-group fallback (E9)
 python experiments/figures.py           # regenerate figures
 ```
 
-Datasets (not committed): Lending Club Kaggle slice (200k rows, see
-data-prep notes in experiments) and UCI household_power_consumption.txt
-(place in `data/`). Environment pins: `requirements.txt`.
+Datasets (not committed):
+
+- **Lending Club** — `loan_data_2007_2014.csv` from the public
+  [Kaggle Lending Club Loan Data](https://www.kaggle.com/datasets/wordsforthewise/lending-club)
+  dataset. The canonical local copy is DVC-tracked in the sibling repo
+  [credit_risk_idx-partners](https://github.com/tommyalba/credit_risk_idx-partners)
+  at `data/raw/loan_data_2007_2014.csv` (~240 MB, too large for git).
+  Experiments expect it at
+  `~/projects/credit_risk_modeling/data/raw/loan_data_2007_2014.csv`;
+  override `RAW` in `experiments/e9_unseen_groups.py` for other layouts.
+  Prep = `prep()` there: chronological `issue_d` sort, `linspace`
+  thin-slice to 200k rows, grades A–G.
+- **UCI household electric power** — download
+  [household_power_consumption.zip](https://archive.ics.uci.edu/ml/machine-learning-databases/00235/household_power_consumption.zip)
+  (UCI ML Repository id 235) and place the extracted
+  `household_power_consumption.txt` in `data/`.
+
+Environment pins: `requirements.txt`.
 
 Note on determinism: E1 uses an explicit seed; E2-E12 perform no random
 operations (closed-form ridge, deterministic pandas reads), so reruns
