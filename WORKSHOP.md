@@ -20,8 +20,9 @@ group and restores per-group coverage to target at essentially unchanged
 mean interval width, reallocating width toward the groups that need it.
 Across two domains (credit-risk tabular drift and
 calendar-heterogeneous electricity demand), the phenomenon replicates,
-the fix works exactly when groups differ in conditional difficulty, and
-fails gracefully, with no coverage gain, when they do not. The practical
+and the fix pays off where groups differ in conditional difficulty
+while adding nothing where they are already uniform, a boundary we
+characterize empirically rather than prove. The practical
 takeaway is a diagnostic recipe: measure per-group coverage before
 trusting marginal coverage, and pay for group-conditioning only where
 coverage diverges. Code, data
@@ -196,7 +197,9 @@ adaptive baseline is strictly better here. But marginal validity hides subgroup
 failure: ACI's per-grade coverage ranges from 0.972 (grade C) down to
 **0.230 (grade G)** and 0.373 (grade F), the riskiest loans are covered
 least. Ten-block analysis shows grade-G worst-group coverage stable at
-0.15–0.32 across the stream; this is structural, not transient.
+0.15–0.32 across the stream; per-block values carry binomial noise
+(~57 arrivals/block, SE ≈ 0.056), but every block sits far below target
+— the deficit is structural in the qualitative sense, not transient.
 
 **GACI restores per-group validity (E4–E5).** Per-grade GACI lifts
 worst-group coverage 0.230 → **0.892** and compresses the per-grade
