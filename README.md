@@ -23,7 +23,10 @@ python experiments/e9_unseen_groups.py  # unseen-group fallback (E9)
 python experiments/figures.py           # regenerate figures
 ```
 
-Datasets (not committed):
+Datasets (not committed) — two domains by design: Lending Club carries
+the subgroup-fairness motivation (grade-conditional coverage gaps),
+UCI electricity is the domain-generality replication (calendar-group
+gaps with no fairness framing):
 
 - **Lending Club** — `loan_data_2007_2014.csv` (240 MB, 466,285 loans,
   75 columns, no FICO fields) from the public
