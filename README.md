@@ -25,9 +25,13 @@ python experiments/figures.py           # regenerate figures
 
 Datasets (not committed):
 
-- **Lending Club** — `loan_data_2007_2014.csv` from the public
-  [Kaggle Lending Club Loan Data](https://www.kaggle.com/datasets/wordsforthewise/lending-club)
-  dataset. The canonical local copy is DVC-tracked in the sibling repo
+- **Lending Club** — `loan_data_2007_2014.csv` (240 MB, 466,285 loans,
+  75 columns, no FICO fields) from the public
+  [Kaggle loan-data-2007-2014](https://www.kaggle.com/datasets/devanshi23/loan-data-2007-2014)
+  extract. SHA-256 `43ecf2dcf074c87215078f33019c1282d9edb0d3569ce052d5ad6a597004c545`
+  — verify after download. A mirror is also hosted via Git LFS in
+  [Credit_Risk_Model_LoanDefaults](https://github.com/shawn-y-sun/Credit_Risk_Model_LoanDefaults).
+  The canonical local copy is DVC-tracked in the sibling repo
   [credit_risk_idx-partners](https://github.com/tommyalba/credit_risk_idx-partners)
   at `data/raw/loan_data_2007_2014.csv` (~240 MB, too large for git).
   Experiments expect it at
